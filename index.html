@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>copresent</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='5' width='28' height='19' rx='4' fill='%23825EF9'/%3E%3Cpath d='M8 18c5-8 8 3 16-7' fill='none' stroke='%237DFFD6' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="deck/deck.css">
+<style>
+/* styles of this demo only */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:110px;align-items:center}
+.keys{display:grid;grid-template-columns:auto 1fr;gap:22px 34px;align-items:center}
+.keys p{font-size:28px}.keys kbd{font-size:24px}
+.rows{margin-top:56px}
+.rows>div{display:grid;grid-template-columns:330px 1fr;gap:40px;align-items:baseline;padding:30px 0;border-top:1px solid var(--line)}
+.rows h3{font-size:38px;color:var(--accent)}
+.steps{margin-top:60px;display:grid;grid-template-columns:repeat(3,1fr);gap:70px}
+.steps b{display:block;font:800 88px/1 var(--font);letter-spacing:-.04em;color:var(--accent);margin-bottom:22px}
+.big{font:800 190px/1 var(--font);letter-spacing:-.05em;margin:14px 0 52px}.steps h3{margin-bottom:12px}
+.chart{width:100%;overflow:visible}
+.chart text{font:500 20px var(--font);fill:rgba(255,255,255,.78)}
+.chart .ln{fill:none;stroke:#7DFFD6;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:0}
+.slide.on .chart .ln{animation:draw 2.2s .4s var(--ease) backwards}
+@keyframes draw{from{stroke-dashoffset:1}}
+.chart rect{transform-box:fill-box;transform-origin:bottom}
+.slide.on .chart rect{animation:grow 1s var(--ease) backwards;animation-delay:calc(var(--i)*.09s)}
+@keyframes grow{from{transform:scaleY(0)}}
+</style>
+</head>
+<body>
+
+<div class="opener" data-title="copresent — index.html">
+  <p>$ open index.html</p>
+  <p>&gt; Slides, drawing, presenter view, live co-presenters.</p>
+  <p>&gt; No build step.</p>
+</div>
+
+<section class="slide" data-title="copresent">
+  <h1 class="rv">Present<br><span class="shimmer">together.</span></h1>
+  <p class="lead rv" style="--d:.15s;margin-top:44px">HTML slides you can draw on, with a presenter view and live co&#8209;presenters. Two files, no build step.</p>
+  <aside class="notes">
+    <p>Welcome everyone.</p>
+    <ul><li>This deck is also the demo: every feature works right here.</li><li>These notes are visible only in the presenter window.</li><li>Look right: that is the next slide.</li></ul>
+  </aside>
+</section>
+
+<section class="slide" data-title="One file, three windows">
+  <h2 class="rv">One file, three windows</h2>
+  <div class="rows">
+    <div class="rv" style="--d:.1s"><h3>Deck</h3><p>Your control window. Slides, buttons, drawing tools, live session.</p></div>
+    <div class="rv" style="--d:.2s"><h3>Notes <kbd>N</kbd></h3><p>For your eyes only. The current slide large, the next slide small, your notes and a timer.</p></div>
+    <div class="rv" style="--d:.3s"><h3>Screen <kbd>S</kbd></h3><p>For the audience. Slides and drawings without a single button. Share this one in Zoom or Meet.</p></div>
+  </div>
+  <aside class="notes">
+    <p>Open both windows now: press N, then S.</p>
+    <p>Switch the slide in any of the three windows and the other two follow.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Draw on any slide">
+  <div class="two">
+    <div><h2 class="rv">Draw on<br>any slide</h2><p class="lead rv" style="--d:.1s;margin-top:34px">Every slide keeps its own drawings. The audience sees them as you draw, and so do you in the notes window.</p></div>
+    <div class="keys rv" style="--d:.2s">
+      <kbd>D</kbd><p>Start or stop drawing</p>
+      <kbd>P</kbd><p>Pen</p>
+      <kbd>H</kbd><p>Highlighter</p>
+      <kbd>L</kbd><p>Laser pointer, fades by itself</p>
+      <kbd>E</kbd><p>Eraser</p>
+      <kbd>1–5</kbd><p>Colour</p>
+      <kbd>Z</kbd><p>Undo</p>
+      <kbd>C</kbd><p>Clear this slide</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>Press D and circle something. Then press L and move the mouse: the laser trail disappears after a moment.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Live co-presenters">
+  <h2 class="rv">Present with other people,<br>each on their own computer</h2>
+  <div class="steps">
+    <div class="rv" style="--d:.1s"><b>1</b><h3>Start a session</h3><p>Click Live, enter your name and get a 6-character code.</p></div>
+    <div class="rv" style="--d:.2s"><b>2</b><h3>Send the code</h3><p>Co-presenters open the same deck, click Live and join.</p></div>
+    <div class="rv" style="--d:.3s"><b>3</b><h3>Give rights</h3><p>You decide who can switch slides and who can draw. Take it back with one click.</p></div>
+  </div>
+  <aside class="notes">
+    <p>The host keeps control the whole time.</p>
+    <p>Slides and drawings go directly between browsers over WebRTC. The PeerJS server only introduces them to each other.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="Numbers and charts">
+  <div class="two">
+    <div><p class="rv">Numbers count up</p><div class="big rv" style="--d:.1s"><span data-count="1920">1920</span></div><p class="rv" style="--d:.2s">Every slide is 1920 × 1080 and scales to any window, so your layout never moves.</p></div>
+    <svg class="chart rv" style="--d:.2s" viewBox="0 0 800 460" role="img" aria-label="Sample chart">
+      <g fill="#6f63f7"><rect style="--i:0" x="20" y="330" width="80" height="90" rx="8"/><rect style="--i:1" x="150" y="290" width="80" height="130" rx="8"/><rect style="--i:2" x="280" y="250" width="80" height="170" rx="8"/><rect style="--i:3" x="410" y="190" width="80" height="230" rx="8"/><rect style="--i:4" x="540" y="130" width="80" height="290" rx="8"/><rect style="--i:5" x="670" y="70" width="80" height="350" rx="8"/></g>
+      <path class="ln" pathLength="1" d="M60 300 L190 260 L320 220 L450 160 L580 100 L710 40"/>
+      <g text-anchor="middle"><text x="60" y="452">Jan</text><text x="190" y="452">Feb</text><text x="320" y="452">Mar</text><text x="450" y="452">Apr</text><text x="580" y="452">May</text><text x="710" y="452">Jun</text></g>
+    </svg>
+  </div>
+  <aside class="notes">
+    <p>The chart is sample data. It is plain SVG with CSS animation.</p>
+    <p>Animations replay every time you come back to a slide.</p>
+  </aside>
+</section>
+
+<section class="slide" data-title="A slide is plain HTML">
+  <div class="two" style="grid-template-columns:.8fr 1.2fr;gap:80px">
+    <div><h2 class="rv">A slide is<br>plain HTML</h2><p class="lead rv" style="--d:.1s;margin-top:34px">Write a section, put the notes inside it. Copy starter.html and begin.</p></div>
+<pre class="rv" style="--d:.2s">&lt;<b>section</b> class="slide" data-title="Plan"&gt;
+  &lt;<b>h2</b>&gt;The plan&lt;/<b>h2</b>&gt;
+  &lt;<b>p</b> class="lead"&gt;Ship it on Friday.&lt;/<b>p</b>&gt;
+
+  &lt;<b>aside</b> class="notes"&gt;
+    <i>Only the presenter sees this.</i>
+  &lt;/<b>aside</b>&gt;
+&lt;/<b>section</b>&gt;</pre>
+  </div>
+  <aside class="notes"><p>No Markdown dialect to learn and nothing to compile. Any HTML, CSS or SVG works inside a slide.</p></aside>
+</section>
+
+<section class="slide" data-title="Make it yours">
+  <h1 class="rv">Make it <span class="shimmer">yours.</span></h1>
+  <p class="lead rv" style="--d:.15s;margin-top:44px">Free and open source under the MIT license.</p>
+  <aside class="notes"><p>Questions? Press Home to go back to the first slide.</p></aside>
+</section>
+
+<script src="deck/deck.js" data-name="copresent" data-brand="copresent"></script>
+</body>
+</html>
